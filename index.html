@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yash Ghaghada</title>
+<meta name="description" content="Yash Ghaghada (DrainBamage33): polymath wannabe. Projects, writing, training and links.">
+<meta name="theme-color" content="#08090b">
+<meta property="og:title" content="Yash Ghaghada">
+<meta property="og:description" content="Polymath wannabe. Gotta lock in.">
+<meta property="og:url" content="https://drainbamage33.com/">
+<link rel="canonical" href="https://drainbamage33.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308090b'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23c6ff3d'%3EYG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #08090b;
+    --fg: #eceef1;
+    --muted: #8b929c;
+    --faint: #5a6069;
+    --line: #1d2026;
+    --card: #0f1114;
+    --accent: #c6ff3d;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 400 17px/1.65 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  ::selection { background: var(--accent); color: var(--bg); }
+  a { color: var(--accent); }
+  .mono { font-family: "JetBrains Mono", ui-monospace, Consolas, monospace; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  .col { max-width: 600px; }
+
+  /* ---------- hero ---------- */
+  #hero {
+    position: relative;
+    min-height: 92vh;
+    min-height: 92svh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  #field {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+  }
+  .hero-inner { position: relative; width: 100%; padding-top: 48px; padding-bottom: 72px; }
+  h1 {
+    font-family: Fraunces, Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(44px, 8.5vw, 72px);
+    line-height: 1.02;
+    letter-spacing: -.025em;
+    margin: 0 0 14px;
+  }
+  .handle {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    margin: 0 0 22px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .handle b { color: var(--fg); font-weight: 400; }
+  .handle .icons { display: inline-flex; gap: 4px; }
+  .handle .icons a {
+    display: inline-grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    color: var(--muted);
+    transition: color .15s, background .15s;
+  }
+  .handle .icons a:hover { color: var(--accent); background: var(--card); }
+  .lede {
+    font-family: Fraunces, Georgia, serif;
+    font-size: 23px;
+    line-height: 1.45;
+    margin: 0;
+  }
+  .lede em { color: var(--accent); font-style: italic; }
+
+  .groups { margin-top: 30px; display: grid; gap: 12px; }
+  .group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .glabel {
+    width: 48px;
+    font-size: 12px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--fg);
+    background: rgba(15, 17, 20, .72);
+    -webkit-backdrop-filter: blur(6px);
+            backdrop-filter: blur(6px);
+    text-decoration: none;
+    font-size: 15px;
+    transition: border-color .15s, color .15s;
+  }
+  .pill:hover { border-color: var(--accent); color: var(--accent); }
+  svg.i { width: 16px; height: 16px; flex: none; }
+  svg.i.f { fill: currentColor; }
+  svg.i.s { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  .eq {
+    position: absolute;
+    right: 20px;
+    bottom: 22px;
+    margin: 0;
+    font-size: 12px;
+    color: var(--faint);
+    text-align: right;
+    pointer-events: none;
+  }
+  .eq .hint { display: block; opacity: 0; transition: opacity 1.2s; }
+  .eq .hint.on { opacity: 1; }
+  #tilt {
+    position: absolute;
+    left: 20px;
+    bottom: 22px;
+    font: 12px "JetBrains Mono", ui-monospace, monospace;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 12px;
+    cursor: pointer;
+  }
+  #tilt:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* ---------- content ---------- */
+  main { padding-bottom: 56px; }
+  section { margin-top: 56px; }
+  h2 {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  .item { padding: 4px 0 20px; }
+  .item h3 {
+    font-family: Fraunces, Georgia, serif;
+    font-weight: 600;
+    font-size: 22px;
+    margin: 0 0 4px;
+  }
+  .item h3 a { color: var(--fg); text-decoration: none; }
+  .item h3 a:hover { color: var(--accent); }
+  .item p { margin: 0; color: var(--muted); }
+  .tags { margin-top: 8px; font-size: 13px; color: var(--faint); }
+  .tags span + span::before { content: " · "; }
+  footer {
+    margin-top: 64px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+    color: var(--faint);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  @media (max-width: 859px) {
+    .eq { left: 20px; right: auto; text-align: left; }
+    #tilt { left: auto; right: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header id="hero">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="wrap hero-inner">
+    <div class="col">
+      <h1>Yash Ghaghada</h1>
+      <p class="handle mono">
+        <span>mostly <b>@DrainBamage33</b>; handles may vary</span>
+        <span class="icons">
+          <a href="https://x.com/DrainBamage33" rel="me" aria-label="X (@DrainBamage33)" title="X · @DrainBamage33">
+            <svg class="i f" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/drainbamage_33/" rel="me" aria-label="Instagram (@drainbamage_33)" title="Instagram · @drainbamage_33">
+            <svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>
+          </a>
+        </span>
+      </p>
+      <p class="lede">Polymath wannabe. <em>Gotta lock in.</em></p>
+
+      <div class="groups">
+        <div class="group">
+          <span class="glabel mono">Mind</span>
+          <a class="pill" href="https://github.com/DrainBamage33" rel="me">
+            <svg class="i f" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            GitHub
+          </a>
+          <a class="pill" href="https://www.lesswrong.com/users/drainbamage33" rel="me">
+            <svg class="i f" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h3v15h9v3H5z"/><path d="M13 3h3v9h5v3h-8z" opacity=".55"/></svg>
+            LessWrong
+          </a>
+          <a class="pill" href="https://www.chess.com/member/DrainBamage33" rel="me">
+            <svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6" r="3"/><path d="M9.5 10.5h5M10 10.5 8.5 17h7L14 10.5M6.5 20.5h11M7.5 17.5h9"/></svg>
+            Chess.com
+          </a>
+        </div>
+        <div class="group">
+          <span class="glabel mono">Body</span>
+          <a class="pill" href="https://strava.app.link/jMMZzodMB8b" rel="me">
+            <svg class="i f" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.387 17.944l-2.089-4.116h-3.065L15.387 24l5.15-10.172h-3.066m-7.008-5.599l2.836 5.598h4.172L10.463 0l-7 13.828h4.169"/></svg>
+            Strava
+          </a>
+          <a class="pill" href="https://lyfta.app/up/61d5m" rel="me">
+            <svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M6 8v8M9 6.5v11M15 6.5v11M18 8v8"/></svg>
+            Lyfta
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="eq mono" aria-hidden="true">
+    ẋ = σ(y − x) · ẏ = x(ρ − z) − y · ż = xy − βz
+    <span class="hint" id="hint">σ 10 · ρ 28 · β 8⁄3</span>
+  </p>
+  <button id="tilt" type="button" hidden>enable tilt</button>
+</header>
+
+<main class="wrap">
+  <div class="col">
+    <section aria-labelledby="projects">
+      <h2 id="projects">Projects</h2>
+      <div class="item">
+        <h3><a href="https://github.com/DrainBamage33/ytsync">ytsync</a></h3>
+        <p>Sync YouTube playlists to your phone as tagged MP3s, over your own Wi-Fi. Windows + yt-dlp + Syncthing; the phone side needs only Play Store apps.</p>
+        <div class="tags mono"><span>PowerShell</span><span>yt-dlp</span><span>Syncthing</span></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="writing">
+      <h2 id="writing">Writing</h2>
+      <div class="item">
+        <p>Essays and notes go up on <a href="https://www.lesswrong.com/users/drainbamage33">LessWrong</a>.</p>
+      </div>
+    </section>
+
+    <footer>
+      <span>© <span id="y">2026</span> Yash Ghaghada</span>
+      <span class="mono">small changes, large effects</span>
+    </footer>
+  </div>
+</main>
+
+<script>
+document.getElementById('y').textContent = new Date().getFullYear();
+
+/*
+  Lorenz attractor + gravity well.
+  Particles follow the Lorenz system (the original "butterfly effect").
+  The pointer / touch / device tilt acts as a small black hole that bends
+  their paths; anything that crosses the event horizon is re-born next to a
+  random other particle, and the two then visibly drift apart.
+  The field starts as noise and organises into the attractor over the visit.
+*/
+(() => {
+  const hero = document.getElementById('hero');
+  const canvas = document.getElementById('field');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const coarse = matchMedia('(pointer: coarse)').matches;
+  const N = coarse ? 2200 : 5200;
+  const SIG = 10, RHO = 28, BET = 8 / 3, ZC = 24, D = 110;
+  const G = 520;                // well strength
+  const REACH2 = 150;           // well only acts within ~12 units (squared)
+  const ACCENT = '198,255,61';
+
+  const X = new Float32Array(N), Y = new Float32Array(N), Z = new Float32Array(N);
+  const glow = new Float32Array(N);
+  const seed = i => {
+    X[i] = (Math.random() - .5) * 70;
+    Y[i] = (Math.random() - .5) * 70;
+    Z[i] = Math.random() * 60;
+  };
+  for (let i = 0; i < N; i++) seed(i);
+
+  let W = 0, H = 0, cx = 0, cy = 0, scale = 1, dim = 1;
+  function resize() {
+    const r = hero.getBoundingClientRect();
+    W = r.width; H = r.height;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const wide = W >= 860;
+    cx = wide ? W * 0.72 : W * 0.5;
+    cy = wide ? H * 0.5 : H * 0.55;
+    scale = wide ? Math.min(H * 0.8 / 52, W * 0.4 / 46) : Math.min(H * 0.72 / 52, W * 0.95 / 46);
+    dim = wide ? 1 : 0.6;     // text sits on top of it on narrow screens
+  }
+  resize();
+  addEventListener('resize', resize);
+
+  /* ---------- input: mouse, touch, tilt ---------- */
+  let wx = 0, wy = 0, wTarget = 0, wS = 0, lastMove = 0;
+  let touching = false, tilt = null, g0 = null, b0 = null, thTarget = 0;
+
+  const local = (cx_, cy_) => {
+    const r = hero.getBoundingClientRect();
+    return [cx_ - r.left, cy_ - r.top];
+  };
+  addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    const [x, y] = local(e.clientX, e.clientY);
+    if (y > H) { wTarget = 0; return; }
+    wx = x; wy = y; wTarget = 1; lastMove = performance.now();
+    thTarget = ((x - W / 2) / W) * 0.3;
+  }, { passive: true });
+  document.documentElement.addEventListener('mouseleave', () => { wTarget = 0; });
+
+  const onTouch = e => {
+    const t = e.touches[0];
+    if (!t) return;
+    const [x, y] = local(t.clientX, t.clientY);
+    if (y > H || y < 0) return;
+    touching = true; wx = x; wy = y; wTarget = 1;
+  };
+  hero.addEventListener('touchstart', onTouch, { passive: true });
+  hero.addEventListener('touchmove', onTouch, { passive: true });
+  hero.addEventListener('touchend', () => { touching = false; wTarget = 0; }, { passive: true });
+
+  function onOrient(e) {
+    if (e.gamma == null || e.beta == null) return;
+    if (g0 == null) { g0 = e.gamma; b0 = e.beta; }
+    g0 += (e.gamma - g0) * 0.004;      // slowly re-centre on however it is held
+    b0 += (e.beta - b0) * 0.004;
+    const clamp = v => Math.max(-1, Math.min(1, v));
+    tilt = { x: clamp((e.gamma - g0) / 22), y: clamp((e.beta - b0) / 22) };
+  }
+  const tiltBtn = document.getElementById('tilt');
+  if (coarse && 'DeviceOrientationEvent' in window) {
+    if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+      tiltBtn.hidden = false;      // iOS: needs a tap to ask permission
+      tiltBtn.addEventListener('click', async () => {
+        try {
+          if (await DeviceOrientationEvent.requestPermission() === 'granted') {
+            addEventListener('deviceorientation', onOrient);
+          }
+        } catch (_) {}
+        tiltBtn.hidden = true;
+      });
+    } else {
+      addEventListener('deviceorientation', onOrient);
+    }
+  }
+
+  const hint = document.getElementById('hint');
+  setTimeout(() => hint.classList.add('on'), 6000);
+
+  /* ---------- simulation ---------- */
+  let theta = 0.35, thOff = 0, start = performance.now(), last = start, running = true;
+  let glowBudget = 0;
+
+  function step(h, k, c, s) {
+    // well position in Lorenz coordinates (on the plane through the centre, facing the viewer)
+    const Xp = (wx - cx) / scale, Yp = (wy - cy) / scale;
+    const lx = Xp * c, ly = Xp * s, lz = ZC - Yp;
+    const ax = -s, ay = c;                       // viewing axis
+    const useWell = wS > 0.01;
+    const jitter = (1 - k) * 0.9;
+
+    for (let i = 0; i < N; i++) {
+      let x = X[i], y = Y[i], z = Z[i];
+      let dx = SIG * (y - x), dy = x * (RHO - z) - y, dz = x * y - BET * z;
+
+      if (useWell) {
+        let ex = lx - x, ey = ly - y, ez = lz - z;
+        const dp = ex * ax + ey * ay;            // ignore depth: pull toward what you see
+        ex -= dp * ax; ey -= dp * ay;
+        const r2 = ex * ex + ey * ey + ez * ez;
+        if (r2 < REACH2) {
+          if (r2 < 1.5 && wS > 0.3) {            // swallowed: re-born beside a twin
+            const j = (Math.random() * N) | 0;
+            X[i] = X[j] + (Math.random() - .5) * 1e-3;
+            Y[i] = Y[j] + (Math.random() - .5) * 1e-3;
+            Z[i] = Z[j] + (Math.random() - .5) * 1e-3;
+            if (glowBudget >= 1) { glow[i] = glow[j] = 1; glowBudget -= 1; }   // only a few twins light up
+            continue;
+          }
+          const inv = 1 / Math.sqrt(r2 + 1e-6);
+          const fall = 1 - r2 / REACH2;          // fade to zero at the edge of reach
+          const f = G * wS * fall / (r2 + 16) * inv;
+          // pull + swirl (cross(viewAxis, e)) for an accretion-like spiral
+          dx += f * (ex + 0.9 * (ay * ez));
+          dy += f * (ey - 0.9 * (ax * ez));
+          dz += f * (ez + 0.9 * (ax * ey - ay * ex));
+        }
+      }
+
+      x += dx * h; y += dy * h; z += dz * h;
+      if (jitter > 0.01) {
+        x += (Math.random() - .5) * jitter;
+        y += (Math.random() - .5) * jitter;
+        z += (Math.random() - .5) * jitter;
+      }
+      if (!(Math.abs(x) < 150 && Math.abs(y) < 150 && z > -60 && z < 160)) { seed(i); continue; }
+      X[i] = x; Y[i] = y; Z[i] = z;
+    }
+  }
+
+  function draw(k, c, s, fade) {
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.fillStyle = `rgba(0,0,0,${fade})`;
+    ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'lighter';
+
+    const size = 1.5 - 0.4 * k;
+    const near2 = 55 * 55;
+    const base = new Path2D(), hot = new Path2D(), born = new Path2D();
+    for (let i = 0; i < N; i++) {
+      const px = X[i], py = Z[i], pz = Y[i];
+      const Xr = px * c + pz * s;
+      const Zr = -px * s + pz * c;
+      const p = D / (D + Zr);
+      const sx = cx + Xr * scale * p;
+      const sy = cy + (ZC - py) * scale * p;
+      if (sx < -4 || sy < -4 || sx > W + 4 || sy > H + 4) continue;
+      if (glow[i] > 0.12) { born.rect(sx, sy, size + .4, size + .4); glow[i] *= 0.982; }
+      else {
+        const ddx = sx - wx, ddy = sy - wy;
+        if (wS > 0.05 && ddx * ddx + ddy * ddy < near2) hot.rect(sx, sy, size, size);
+        else base.rect(sx, sy, size, size);
+      }
+    }
+    ctx.fillStyle = `rgba(160,178,200,${(0.07 + 0.2 * k) * dim})`;
+    ctx.fill(base);
+    ctx.fillStyle = `rgba(${ACCENT},${(0.08 + 0.14 * wS) * dim})`;
+    ctx.fill(hot);
+    ctx.fillStyle = `rgba(${ACCENT},${0.4 * dim})`;
+    ctx.fill(born);
+  }
+
+  function frame(now) {
+    if (!running) return;
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    const age = (now - start) / 1000;
+    const k = 1 - Math.exp(-age / 14);           // noise -> structure over the visit
+
+    // inputs
+    if (!touching && tilt) {
+      wx = cx + tilt.x * W * 0.38;
+      wy = cy + tilt.y * H * 0.32;
+      wTarget = Math.min(1, Math.hypot(tilt.x, tilt.y) * 1.6) * 0.85;
+      thTarget = tilt.x * 0.35;
+    } else if (!touching && wTarget > 0 && now - lastMove > 2500) {
+      wTarget = 0.25;                            // resting cursor: weaker, still there
+    }
+    wS += (wTarget - wS) * 0.05;
+    thOff += (thTarget - thOff) * 0.03;
+    theta += dt * 0.05;
+
+    const th = theta + thOff, c = Math.cos(th), s = Math.sin(th);
+    glowBudget = Math.min(1, glowBudget + 0.2);
+    const h = 0.0032 * dt * 60;
+    step(h, k, c, s);
+    step(h, k, c, s);
+    draw(k, c, s, 0.24 - 0.15 * k);
+    requestAnimationFrame(frame);
+  }
+
+  if (reduce) {
+    // one still, settled render; no motion
+    for (let n = 0; n < 900; n++) step(0.004, 1, Math.cos(theta), Math.sin(theta));
+    for (let n = 0; n < 40; n++) { step(0.004, 1, Math.cos(theta), Math.sin(theta)); draw(1, Math.cos(theta), Math.sin(theta), 0); }
+    return;
+  }
+
+  // pause when the hero is off-screen or the tab is hidden
+  const resume = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); } };
+  new IntersectionObserver(([e]) => { e.isIntersecting ? resume() : (running = false); }).observe(hero);
+  document.addEventListener('visibilitychange', () => { document.hidden ? (running = false) : resume(); });
+
+  addEventListener('scroll', () => {
+    canvas.style.opacity = Math.max(0, 1 - scrollY / (H * 0.85)).toFixed(3);
+  }, { passive: true });
+
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
